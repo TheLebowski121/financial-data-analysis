@@ -23,7 +23,10 @@ def configure_income_statement_years(ws, annual_data, forecast_years=5):
 
 def populate_income_statement(ws, annual_data):
     income_statement_mapping = {
+        "Net Product Sales": 7,
+        "Net Service Sales": 9,
         "Revenue": 11,
+        "Cost of Goods Sold": 14,
         "Operating Income": 33,
         "Net Income": 54,
     }
@@ -84,6 +87,7 @@ def export_financial_statements(annual_data, template_path, output_path):
 
         metrics = [
             "Revenue",
+            "Cost of Goods Sold",
             "Operating Expenses",
             "Operating Income",
             "Net Income"
