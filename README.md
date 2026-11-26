@@ -1,136 +1,312 @@
-# Financial Data Acquisition and Modeling
+# Financial Data Acquisition & Analysis
 
-A Python project for acquiring public-company financial data and preparing it for financial statement and modeling workflows. The current SEC-to-Excel milestone uses Amazon (AMZN) as a demonstration: it retrieves selected annual facts from SEC EDGAR, organizes them by reporting year, and writes historical results into a locally supplied Excel model.
+**Python | SEC EDGAR | XBRL | Yahoo Finance | Pandas | Excel | Financial Modeling**
 
-The project is under active development. It is intended to automate data collection and statement preparation while leaving forecasting, valuation, and investment analysis to the analyst in Excel. It does not yet provide complete or production-ready financial statement extraction.
+A Python-based financial research and data analytics project focused on acquiring, cleaning, standardizing, and analyzing real-world financial data from publicly traded companies.
 
-## Current capabilities
+The project combines SEC financial statement extraction, market data analysis, and comparable-company research to develop a reusable foundation for financial modeling, company valuation, and investment research.
 
-- Retrieves company CIKs by ticker from the SEC company ticker list.
-- Retrieves company facts from the SEC XBRL Company Facts API.
-- Selects annual observations filed on Form 10-K, based on annual duration and reporting end year; where there are repeated observations for a year, it retains the latest filing date.
-- Organizes selected annual Revenue, Operating Expenses, Operating Income, and Net Income observations in Python dictionaries.
-- Exports data in US$ millions to a separate workbook through Microsoft Excel automation (`pywin32`).
-- Adds a `SEC Historical Data` worksheet and populates Revenue, Operating Income, and Net Income in the template's `Income Statement`.
-- Configures historical year labels and five following estimate-year headings in the template.
+## Project Overview
 
-The demonstrated workflow is currently hard-coded for AMZN and for a particular workbook layout. Quarterly revenue observations are identified in `sec_data.py`, but are not currently exported or used to build quarterly statements.
+Financial analysis requires reliable historical data. However, collecting and organizing information from SEC filings, financial statements, and market data providers can be time-consuming.
 
-## Demonstrated milestone
+This project explores how Python can automate these processes while maintaining the accuracy and flexibility required for fundamental financial analysis.
 
-The implementation was developed and manually validated with the NYSF Amazon financial modeling template on Windows with Microsoft Excel installed. The reported validation populated Amazon's 2020–2022 Revenue and Operating Income in the original `Income Statement`, displayed historical and forecast headings, and opened the saved workbook in Excel without repair errors after the export was migrated from `openpyxl` to `pywin32`.
+Originally developed as a way to practice Python, Pandas, and financial calculations, the project has evolved into a broader effort to build an independent financial data acquisition and analysis platform.
 
-The exporter also maps Net Income and creates a separate sheet with all four collected metrics. Estimate-year headings are labels only: the application does not calculate forecasts or populate forecast assumptions.
+**The long-term objective is to integrate fundamental financial data, market analytics, and valuation methodologies into a unified financial research system.**
 
-## Architecture and workflow
+## Core Project Components
+
+### 1. SEC Financial Data Acquisition
+
+**Files:** `sec_filings.py`, `sec_data.py`
+
+This is the primary area of active development.
+
+The SEC data pipeline retrieves historical financial information directly from the Securities and Exchange Commission's publicly available EDGAR datasets.
+
+Current capabilities include:
+
+- Retrieving SEC company information and financial reporting data.
+- Identifying companies through ticker symbols and CIK identifiers.
+- Extracting standardized financial information using XBRL taxonomy tags.
+- Filtering annual reporting periods.
+- Processing historical financial observations.
+- Identifying and organizing core income statement metrics.
+- Preparing financial information for Excel-based analysis.
+
+The initial implementation focuses on Amazon (AMZN), with the objective of extending the system to additional publicly traded companies.
+
+### 2. Market Data & Financial Analytics
+
+**File:** `main.py`
+
+This module represents the project's original development and experimentation with financial data analysis using Python and Yahoo Finance.
+
+It currently uses Apple (AAPL) as a case study.
+
+Existing functionality includes:
+
+- Historical stock price retrieval.
+- Daily and average stock return calculations.
+- Price-to-earnings ratio retrieval.
+- Dividend and stock split analysis.
+- Major and institutional shareholder information.
+- Income statement, balance sheet, and cash flow retrieval.
+- Revenue growth calculations.
+- Net profit margin and free cash flow margin analysis.
+
+The script currently uses predefined company and date inputs.
+
+**Future development:** Transform this experimental script into a reusable market analytics module supporting dynamic company selection, risk metrics, benchmark comparisons, and financial visualization.
+
+### 3. Comparable Company Research & Analysis
+
+**Files:** `comps_research.py`, `comps_analysis.py`
+
+These modules support the project's exploration of comparable-company research and financial benchmarking.
+
+Their purpose is to develop a framework for analyzing companies relative to industry peers using financial performance and valuation metrics.
+
+Planned improvements include:
+
+- Peer company identification.
+- Financial performance comparisons.
+- Trading multiple calculations.
+- Enterprise value and equity value analysis.
+- Historical valuation benchmarking.
+- Integration with SEC financial statement data.
+
+These modules remain under development and are not yet presented as a complete automated valuation system.
+
+### 4. Excel Financial Statement Export
+
+**File:** `excel_export.py`
+
+The Excel component is intended to transform processed financial data into structured workbooks suitable for financial modeling and investment analysis.
+
+The project includes an Amazon financial statement template and generated historical financial statement files.
+
+The longer-term goal is to produce standardized, multi-year financial statements that analysts can use directly in valuation models.
+
+## Technologies & Tools
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| SEC EDGAR API | Public company filings and financial information |
+| XBRL | Structured financial reporting data |
+| Yahoo Finance / yfinance | Historical market data and financial information |
+| Pandas | Data manipulation, cleaning, and calculations |
+| Requests | HTTP communication with APIs |
+| OpenPyXL | Excel workbook creation and manipulation |
+| Python-dotenv | Environment variable management |
+| Git & GitHub | Version control and project documentation |
+| VS Code | Development environment |
+
+## Project Structure
 
 ```text
-SEC EDGAR APIs
-      |
-      v
-sec_filings.py  -> HTTP requests with the SEC User-Agent
-      |
-      v
-sec_data.py     -> CIK/facts retrieval, annual-period selection,
-                   metric organization, and export invocation
-      |
-      v
-excel_export.py -> Microsoft Excel automation, year-column
-                   configuration, and financial statement population
-      |
-      +----------> templates/  (locally supplied source workbooks)
-      |
-      +----------> output/     (generated workbooks)
+Python-finance-data-acquisition/
+│
+├── main.py                 # Yahoo Finance analysis and experimentation
+├── sec_filings.py          # SEC API communication and company identification
+├── sec_data.py             # SEC XBRL financial data processing
+├── excel_export.py         # Financial statement Excel export
+├── comps_research.py       # Comparable-company research
+├── comps_analysis.py       # Comparable-company analysis
+│
+├── templates/
+│   └── NYSE_Amazon_Template.xlsx
+│
+├── output/
+│   ├── AMZN_Financial_Statements.xlsx
+│   └── sAMZN_Financial_Statements.xlsx
+│
+├── .env.example            # Example environment configuration
+├── .gitignore              # Excluded files and sensitive information
+├── requirements.txt        # Python dependencies
+├── RUN_GUIDE.md            # Instructions for running the project
+└── README.md               # Project documentation
 ```
 
-Separating SEC communication, data selection, and workbook writing is intended to make it easier to add companies and compatible financial models over time. That extensibility is an architectural direction, not a feature currently completed: the script selects AMZN and the exporter relies on the target template's `Income Statement` sheet and fixed row locations.
+The local `.env` file and `.venv` directory are excluded from this simplified structure.
 
-## Project structure
+## SEC Financial Data Pipeline
 
-| Path | Purpose |
-| --- | --- |
-| `sec_filings.py` | Sends requests to SEC endpoints with a User-Agent and checks HTTP responses. |
-| `sec_data.py` | Looks up the company CIK, fetches Company Facts, selects and organizes annual observations, and invokes the Excel export. |
-| `excel_export.py` | Automates desktop Excel through `pywin32`, writes historical data, and sets year headings. |
-| `templates/` | Local source Excel templates. Workbook files are intentionally excluded from Git until their redistribution rights are clear. |
-| `output/` | Generated financial workbooks; outputs are excluded from Git. |
-| `comps_analysis.py`, `comps_research.py`, `main.py` | Separate stock-data and financial research scripts; they are not part of the current SEC-to-Excel run path. |
-| `requirements.txt` | Python package dependencies. |
-| `.env.example` | Placeholder for the SEC contact email configuration. |
+The financial data pipeline follows five main stages.
 
-## Setup (Windows)
+**1. Company Identification**
 
-The Excel export requires Windows, desktop Microsoft Excel, and a compatible 32/64-bit Python and Office installation. Python dependencies are listed in `requirements.txt`.
+Identify a company using its ticker symbol and retrieve the corresponding SEC Central Index Key (CIK).
 
-In PowerShell, from the project directory:
+**2. Data Acquisition**
+
+Retrieve financial information through the SEC's publicly accessible Company Facts API.
+
+**3. XBRL Extraction**
+
+Identify financial statement values using standardized XBRL reporting tags.
+
+**4. Data Cleaning & Standardization**
+
+Filter observations by reporting periods, evaluate fiscal-year information, and organize historical records into consistent datasets.
+
+**5. Excel Export**
+
+Prepare and export financial information into Excel workbooks for further financial analysis.
+
+## Example: Amazon Historical Financial Data
+
+Amazon (NASDAQ: AMZN) serves as the initial test company for the SEC financial data pipeline.
+
+The following figures were successfully retrieved for fiscal year 2021:
+
+| Financial Metric | FY 2021 |
+|---|---:|
+| Revenue | $469.822 billion |
+| Operating Expenses | $444.943 billion |
+| Operating Income | $24.879 billion |
+| Net Income | $33.364 billion |
+
+These results demonstrate the project's initial ability to extract and organize historical financial information from SEC datasets.
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or newer (recommended)
+- Internet connection
+- Access to public SEC EDGAR data
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone <REPOSITORY_URL>
+cd Python-finance-data-acquisition
+```
+
+Create a Python virtual environment:
 
 ```powershell
-python -m venv .venv
+py -m venv .venv
+```
+
+Activate it in Windows PowerShell:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+```
+
+Install project dependencies:
+
+```powershell
 pip install -r requirements.txt
 ```
 
-If PowerShell prevents activation, follow your organization's policy for activating a virtual environment, or invoke the environment's Python directly as `.venv\Scripts\python.exe`.
+### SEC API Configuration
 
-## SEC contact configuration
+The SEC financial data pipeline requires appropriate request identification.
 
-The SEC asks automated clients to identify themselves. Set `SEC_CONTACT_EMAIL` to an email address where you can be contacted. The application loads this value from the process environment or a local `.env` file using `python-dotenv`; `sec_data.py` requires it when run.
+Use `.env.example` as a reference for configuring your local `.env` file.
 
-```powershell
-Copy-Item .env.example .env
-```
+Never commit `.env` or sensitive configuration information to GitHub.
 
-Edit `.env` locally:
-
-```dotenv
-SEC_CONTACT_EMAIL=your.email@example.com
-```
-
-Do not commit `.env` or credentials. `.env` is ignored by Git; `.env.example` contains only a placeholder.
-
-## Excel template
-
-Obtain a template that you are authorized to use and place it at:
-
-```text
-templates/NYSF_Amazon_Template.xlsx
-```
-
-The exporter expects a worksheet named `Income Statement` and the row layout encoded in `excel_export.py`. The NYSF workbook in the development workspace is not included in this repository because its redistribution permission has not been established. Confirm the template's license or obtain authorization before sharing it; do not assume that a publicly available workbook may be redistributed.
-
-The source template is opened read-only by the exporter. Results are saved separately to `output/AMZN_Financial_Statements.xlsx`, leaving the source template unchanged.
-
-## Run and select reporting years
-
-After setup and placing the authorized template, run:
+### Running the SEC Financial Data Pipeline
 
 ```powershell
 python sec_data.py
 ```
 
-When prompted, enter reporting years as comma-separated year values, for example:
+### Running the Yahoo Finance Analysis
 
-```text
-2020,2021,2022
+```powershell
+python main.py
 ```
 
-The current script looks up AMZN, requests its SEC company facts, and selects annual observations whose reporting end year is among the entered years. The output is saved to `output/AMZN_Financial_Statements.xlsx`.
+The current Yahoo Finance script analyzes Apple using predefined ticker and date values.
 
-## Workbook contents
+For more detailed startup instructions, see `RUN_GUIDE.md`.
 
-- The original template's `Income Statement` receives historical Revenue, Operating Income, and Net Income in the mapped rows, expressed in US$ millions.
-- The `SEC Historical Data` worksheet contains the selected annual Revenue, Operating Expenses, Operating Income, and Net Income values, also in US$ millions.
-- Historical year labels are marked with `A`; five following estimate-year headings are marked with `E`.
-- The estimate headings are not projections. Forecast calculations and assumptions remain the analyst's responsibility.
+## Development Roadmap
 
-## Limitations and next steps
+### Phase 1 — Financial Data Foundations
 
-- Only AMZN is wired into the current command-line workflow; company selection is not exposed as a user option.
-- The exported metrics are a limited subset, not a complete income statement, balance sheet, or cash flow statement. XBRL tags, company-specific taxonomies, and accounting presentation require broader handling.
-- Annual facts are filtered by form, duration, and reporting end year; quarterly data is not yet incorporated into workbook output. Restatements, amendments, fiscal-year edge cases, and duplicate observations need more comprehensive validation.
-- The workbook mapping is template-specific and uses fixed worksheet names and cell rows. Additional models and companies need explicit mappings and tests.
-- Excel automation requires an installed desktop Excel application and a matching Windows/Python environment; this export path is not cross-platform.
-- Automated tests and broader validation against multiple issuers and fiscal years remain to be added.
+- [x] Establish Python-based financial data analysis.
+- [x] Retrieve market data using Yahoo Finance.
+- [x] Calculate basic stock returns and financial ratios.
+- [x] Connect to SEC EDGAR APIs.
+- [x] Implement ticker-to-CIK identification.
+- [x] Extract historical financial data using XBRL.
+- [x] Implement initial annual financial reporting filters.
+- [x] Develop initial Excel export functionality.
 
-Planned development includes separating configuration from the AMZN demonstration, validating the data-selection logic across issuers, expanding statement coverage, adding automated tests, and supporting additional authorized templates.
+### Phase 2 — Financial Statement Development
+
+- [ ] Expand income statement line-item coverage.
+- [ ] Implement comprehensive balance sheet extraction.
+- [ ] Implement cash flow statement extraction.
+- [ ] Improve cross-company XBRL tag mapping.
+- [ ] Validate financial statement relationships.
+- [ ] Standardize historical financial statement exports.
+
+### Phase 3 — Market Analytics
+
+- [ ] Refactor `main.py` into reusable functions.
+- [ ] Implement dynamic ticker and date selection.
+- [ ] Calculate volatility and risk-adjusted returns.
+- [ ] Introduce Sharpe ratio, beta, and maximum drawdown.
+- [ ] Compare securities against market benchmarks.
+- [ ] Generate interactive financial visualizations.
+
+### Phase 4 — Valuation & Investment Research
+
+- [ ] Expand comparable-company research.
+- [ ] Calculate valuation multiples such as EV/EBITDA, EV/Revenue, and P/E.
+- [ ] Integrate market data with SEC financial statements.
+- [ ] Develop comparable-company valuation outputs.
+- [ ] Build discounted cash flow modeling capabilities.
+- [ ] Automate financial ratio and valuation benchmarking.
+
+### Phase 5 — Integrated Financial Research Platform
+
+- [ ] Integrate financial statements, market analytics, and valuation modules.
+- [ ] Support historical multi-company comparisons.
+- [ ] Explore international financial reporting data sources.
+- [ ] Develop an interactive financial research interface.
+- [ ] Improve automated validation, testing, and documentation.
+
+## Long-Term Vision
+
+The ultimate objective is to develop a financial research platform that combines three complementary capabilities:
+
+**Fundamental Data:** Historical financial statements and SEC reporting information.
+
+**Market Analytics:** Security prices, investment returns, risk measures, and market-based valuation inputs.
+
+**Investment Valuation:** Comparable-company analysis, discounted cash flow modeling, and financial benchmarking.
+
+Together, these components would provide a reusable analytical foundation for equity research, investment banking, private equity, and other investment-related applications.
+
+## Data Sources & Limitations
+
+The project uses publicly available SEC EDGAR datasets and financial information retrieved through Yahoo Finance.
+
+Financial reporting classifications, XBRL tags, reporting periods, and data availability can vary across companies.
+
+Extracted financial information should be validated against original regulatory filings before use in professional financial analysis.
+
+This project is independently developed for educational, analytical, and research purposes and is not affiliated with or endorsed by the SEC or Yahoo Finance.
+
+## Author
+
+**Jorge Aguilar**  
+Finance & International Business | Financial Data Analytics | Python Development  
+GitHub: [TheLebowski121](https://github.com/TheLebowski121)
+
+---
+
+*Building the connection between financial analysis and software engineering through real-world financial data, automation, and investment research.*
